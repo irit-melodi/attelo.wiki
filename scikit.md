@@ -2,6 +2,8 @@ Transitioning from Orange to scikit-learn
 
 ## Plan
 
+Rough work plan
+
 0. noop
     1. model persistence (we get this for free; pickle)
 1. replace
@@ -18,6 +20,10 @@ Transitioning from Orange to scikit-learn
    1. enfolding
    2. cross validation
    3. scoring, confidence intervals, etc
+
+## Issues
+
+* inert/meta features in libsvm? (some features needed for decoding but not learning: edu ids, spans)
 
 ## See also
 
