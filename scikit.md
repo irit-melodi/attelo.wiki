@@ -25,6 +25,34 @@ Rough work plan
 
 * inert/meta features in libsvm? (some features needed for decoding but not learning: edu ids, spans)
 
+## Meta feature proposal
+
+The idea would be to write meta features as a comment at the end of each instance, and to provide some headers to help interpret them.
+
+```
+# META grouping id1 id2 start1 end1 start2 end2
+# SET 1 x y z
+1 1:1 # a   a1  a2  1   2   2   3
+0 1:2 # a   a1  a3  1   2   3   4
+1 1:3 # a   a1  a4  1   2   4   5
+0 1:1 # a   a2  a3  2   3   3   4
+```
+
+META identifies the tab-delimited meta features that follow each instance.
+SET identifies the value associated with discrete features, starting from 1 (0 used for 'not present')
+
+For relations, we would just use SET 0
+
+```
+# META grouping id1 id2 start1 end1 start2 end2
+# SET 0 elaboration narration continuation
+# SET 1 x y z
+1 1:1 # a   a1  a2  1   2   2   3
+0 1:2 # a   a1  a3  1   2   3   4
+2 1:3 # a   a1  a4  1   2   4   5
+0 1:1 # a   a2  a3  2   3   3   4
+3 1:2 # a   a2  a4  2   3   4   5
+```
 ## See also
 
 https://github.com/kowey/attelo/issues/11
