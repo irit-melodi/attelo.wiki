@@ -11,6 +11,8 @@ Rough work plan
    2. reading table from file - svmlight format only
    3. naive bayes classifier
 2. break  (mark for future repair)
+   1. meta-features
+   1. last decoder (needs metafeatures)
    1. maxent (hopefully more wrap simply)
    2. orange format files (irit-stac will have to stay pinned to master)
    3. perceptron (Pascal knows what he's doing)
@@ -27,7 +29,13 @@ Rough work plan
 
 ## Meta feature proposal
 
-The idea would be to write meta features as a comment at the end of each instance, and to provide some headers to help interpret them.
+Attelo decoders need some information which hitherto have been implemented as meta-features (edu ids, edu spans), but which strictly speaking have nothing to do with classification and which may not have a way of being represented in the libsvm format (unknown)
+
+This could be handled by 
+* [YOLO'ing](http://en.wikipedia.org/wiki/YOLO_(motto)) them in as continuous features in a first instance (it would be somebody else's problem to map from numbers to edu ids)
+* in the medium term, working out how to ignore these features so they don't skew our models
+
+In the longer term, it may be good to have a reasonable story for how to use them. One idea would be to write meta features as a comment at the end of each instance, and to provide some headers to help interpret them.
 
 ```
 # META grouping id1 id2 start1 end1 start2 end2
