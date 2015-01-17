@@ -27,7 +27,7 @@ Rough work plan
 
 * inert/meta features in libsvm? (some features needed for decoding but not learning: edu ids, spans)
 
-## Meta feature proposal
+### EDU meta features for decoding
 
 Attelo decoders need some information which hitherto have been implemented as meta-features (edu ids, edu spans), but which strictly speaking have nothing to do with classification and which may not have a way of being represented in the libsvm format (unknown)
 
@@ -35,31 +35,43 @@ This could be handled by
 * [YOLO'ing](http://en.wikipedia.org/wiki/YOLO_(motto)) them in as continuous features in a first instance (it would be somebody else's problem to map from numbers to edu ids)
 * in the medium term, working out how to ignore these features so they don't skew our models
 
-In the longer term, it may be good to have a reasonable story for how to use them. One idea would be to write meta features as a comment at the end of each instance, and to provide some headers to help interpret them.
+In the longer term, it may be good to have a reasonable story for how to use them.  One idea would be to take two separate inputs.  First would be an EDU specific file in CONLL format.  It should be identical to the output format, except for the links.  Columns might be 
+
+* global id: used by your application, arbitrary string? 
+* text: good for debugging
+* grouping: eg. file, dialogue
+* span start: (int)
+* span end: (int)
 
 ```
-# META grouping id1 id2 start1 end1 start2 end2
-# SET 1 x y z
-1 1:1 # a   a1  a2  1   2   2   3
-0 1:2 # a   a1  a3  1   2   3   4
-1 1:3 # a   a1  a4  1   2   4   5
-0 1:1 # a   a2  a3  2   3   3   4
+d1_492	anybody want sheep for wood?	dialogue_1	Bob	0	27
+d1_493	nope, not me	dialogue_1	Alice	28	40
 ```
 
-META identifies the tab-delimited meta features that follow each instance.
-SET identifies the value associated with discrete features, starting from 1 (0 used for 'not present')
-
-For relations, we would just use SET 0
+Basically the minimum needed by attelo (except for the text, which could then be used by an `attelo graph` tool). The next file would be features in svmlight format… plus inline comments indentifying edus by their row numbers
 
 ```
-# META grouping id1 id2 start1 end1 start2 end2
+1 1:1 # 0 1
+0 1:2 # 0 2
+1 1:3 # 1 0
+0 1:1 # 1 2
+```
+
+### Set value features?
+
+If these aren't already one-hot-encoded by feature extraction, maybe one way to tie them back together would be to annotate the files with a space delimited lists indicating the string labels that go with the values associated with such features.  In this scheme,
+
+* SET identifies the value associated with discrete features, starting from 1 (0 used for 'not present')
+* For relations, we would just use SET 0
+
+```
 # SET 0 elaboration narration continuation
 # SET 1 x y z
-1 1:1 # a   a1  a2  1   2   2   3
-0 1:2 # a   a1  a3  1   2   3   4
-2 1:3 # a   a1  a4  1   2   4   5
-0 1:1 # a   a2  a3  2   3   3   4
-3 1:2 # a   a2  a4  2   3   4   5
+1 1:1 # 0 1
+0 1:2 # 0 2
+2 1:3 # 1 0 
+0 1:1 # 1 2
+3 1:2 # 2 0
 ```
 ## See also
 
