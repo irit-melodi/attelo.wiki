@@ -35,7 +35,7 @@ This could be handled by
 * [YOLO'ing](http://en.wikipedia.org/wiki/YOLO_(motto)) them in as continuous features in a first instance (it would be somebody else's problem to map from numbers to edu ids)
 * in the medium term, working out how to ignore these features so they don't skew our models
 
-In the longer term, it may be good to have a reasonable story for how to use them.  One idea would be to take two separate inputs.  First would be an EDU specific file in CONLL format.  It should be identical to the output format, except for the links.  Columns might be 
+In the longer term, it may be good to have a reasonable story for how to use them.  One idea would be to separate the feature files into two inputs: individual edus, and features on EDU pairs.  First would be an EDU specific file in CONLL format.  It should be identical to the output format, except for the links.  Columns might be 
 
 * global id: used by your application, arbitrary string? 
 * text: good for debugging
@@ -73,6 +73,11 @@ If these aren't already one-hot-encoded by feature extraction, maybe one way to 
 0 1:1 # 1 2
 3 1:2 # 2 0
 ```
+
+### Killing the attachment/relations input file distinction
+
+Maybe we should merge the two into just a single relations feature file.  If we really wanted to have distinct feature sets for attachment and labelling prediction, we could use the attelo configuration file mechanism to say eg. "features 1 8 7 9 are only used for attachment"…
+
 ## See also
 
 https://github.com/kowey/attelo/issues/11
