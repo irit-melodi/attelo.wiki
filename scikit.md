@@ -35,28 +35,28 @@ This could be handled by
 * [YOLO'ing](http://en.wikipedia.org/wiki/YOLO_(motto)) them in as continuous features in a first instance (it would be somebody else's problem to map from numbers to edu ids)
 * in the medium term, working out how to ignore these features so they don't skew our models
 
-In the longer term, it may be good to have a reasonable story for how to use them.  One idea would be to separate the feature files into two inputs: features and EDUs.  The features file would be a bog-standard svmlight file, one row per edu-pair, sparse format, numbers for anything, no metadata (?). All meta features would then appear in the EDU file (CONLL format).  It should be identical to the output format, except we would have one unlabelled column for each *possible* parent in its dependency graph.  
+In the longer term, it may be good to have a reasonable story for how to use them.  One idea would be to separate the feature files into two inputs: features and EDUs.  The features file would be a bog-standard svmlight file, one row per edu-pair, sparse format, numbers for anything, no metadata (?). All meta features would then appear in the EDU file (CONLL format).  It should be identical to the output format, except we would have one unlabelled column containing a list of *possible* parent in its dependency graph.  
 
 * global id: used by your application, arbitrary string? 
 * text: good for debugging
 * grouping: eg. file, dialogue
 * span start: (int)
 * span end: (int)
-* possible parents
+* possible parents (single column, space delimited, 0 as distinguished name for root)
 
 ```
-d1_492	anybody want sheep for wood?	dialogue_1	0	27	ROOT	d1_493	d1_494
-d1_493	nope, not me	dialogue_1	28	40	ROOT	d1_492	d1_494
-d1_494	not me either	dialogue_1	41	54	ROOT	d1_491	d1_492	d1_493
+d1_492	anybody want sheep for wood?	dialogue_1	0	27	0 d1_493 d1_494
+d1_493	nope, not me	dialogue_1	28	40	0 d1_492 d1_494
+d1_494	not me either	dialogue_1	41	54	0 d1_491 d1_492 d1_493
 ```
 
 The alignment of the two files would be made by exploring each EDU exhaustively, ie. the first row being the first edu and its first candidate parent, then its second, and so forth until we run out of possible parents. From there the next row would consist of the second EDU with its first parent, and so forth:
 
 ```
-d1_492 ROOT
+d1_492 0
 d1_492 d1_493
 d1_492 d1_494
-d1_493 ROOT
+d1_493 0
 d1_493 d1_492
 ```
 
