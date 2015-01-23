@@ -49,9 +49,15 @@ If these aren't already one-hot-encoded by feature extraction, maybe one way to 
 3 1:2
 ```
 
-### Killing the attachment/relations input file distinction
+### Killing the attachment/relations input file distinction (DONE)
 
-Maybe we should merge the two into just a single relations feature file.  If we really wanted to have distinct feature sets for attachment and labelling prediction, we could use the attelo configuration file mechanism to say eg. "features 1 8 7 9 are only used for attachment"…
+In the future, if we really wanted to have distinct feature sets for attachment and labelling prediction, we could use the attelo configuration file mechanism to say eg. "features 1 8 7 9 are only used for attachment"…
+
+## attelo graph
+
+* `attelo graph` on a plain conll output should just show the edus and links between them
+* fancy feature: show the big-ball-of-yarn for input files
+* fancy feature: if you supply both, show the big-ball-of-yarn, but *HIGHLIGHT THE CHOSEN LINKS*
 
 ## See also
 
