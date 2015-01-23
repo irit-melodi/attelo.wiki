@@ -4,20 +4,20 @@ Transitioning from Orange to scikit-learn
 
 Rough work plan
 
-0. ~noop~
+0. ~~noop~~
     1. ~~model persistence (we get this for free; pickle)~~ (switched to joblib)
-1. replace
-   1. ~core table management (rows, columns)~
-   2. ~reading table from file - svmlight format only~
-   3. ~naive bayes classifier~
+1. ~~replace~~
+   1. ~~core table management (rows, columns)~~
+   2. ~~reading table from file - svmlight format only~~
+   3. ~~naive bayes classifier~~
 2. break  (mark for future repair)
-   1. ~meta-features~ (the EDUS file)
-   1. ~last decoder (needs metafeatures)~
-   1. ~maxent (hopefully more wrap simply)~ (it's just logistic regression!)
+   1. ~~meta-features~~ (the EDUS file)
+   1. ~~last decoder (needs metafeatures)~~
+   1. ~~maxent (hopefully more wrap simply)~~ (it's just logistic regression!)
    2. orange format files (irit-stac will have to stay pinned to master) <== WE ARE HERE 2015-01-23
    3. perceptron (Pascal knows what he's doing)
 3. ditch (mark for future replacement)
-   1. ~classifiers: svm, majority~ (added back)
+   1. ~~classifiers: svm, majority~~ (added back)
 4. refactor - some things that sklearn does for us that we could maybe nuke outright
    1. enfolding
    2. cross validation
