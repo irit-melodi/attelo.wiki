@@ -5,7 +5,7 @@ Transitioning from Orange to scikit-learn
 Rough work plan
 
 0. ~noop~
-    1. ~model persistence (we get this for free; pickle)~ (switched to joblib)
+    1. ~~model persistence (we get this for free; pickle)~~ (switched to joblib)
 1. replace
    1. ~core table management (rows, columns)~
    2. ~reading table from file - svmlight format only~
