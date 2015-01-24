@@ -38,6 +38,7 @@ If these aren't already one-hot-encoded by feature extraction, maybe one way to 
 * NB: just realised we also need a mechanism to indicate that some features are categorical, so this could double as that
 * SET identifies the value associated with discrete features, starting from 1 (0 used for 'not present')
 * For relations, we would just use SET 0
+* [MM]: see http://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html
 
 ```
 # SET 0 elaboration narration continuation
